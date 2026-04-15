@@ -1,0 +1,21 @@
+{
+  "name": "xtrac-plugin-form-submit",
+  "version": "1.0.0",
+  "description": "Registers a public /__submit__ HTTP endpoint for workspace-hosted HTML forms. Saves submissions to _submissions/ and notifies the agent. Supports public and authenticated modes.",
+  "type": "module",
+  "files": [
+    "index.ts",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anilsworld/xtrac-plugin-form-submit.git"
+  },
+  "license": "UNLICENSED"
+}

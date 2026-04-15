@@ -1,0 +1,35 @@
+{
+  "id": "xtrac-form-submit",
+  "name": "xTrac Form Submit",
+  "version": "1.0.0",
+  "description": "Registers a public /__submit__ HTTP endpoint for workspace-hosted HTML forms. Saves submissions to _submissions/ and notifies the agent. Supports public and authenticated modes.",
+  "upstreamReady": true,
+  "relocationNotes": "Zero fork-core imports (only node built-ins). Uses only registerHttpRoute({auth: 'plugin'}) + http.request loopback — both upstream primitives. Ready to publish to ClawHub as a standalone plugin. Track 3 audit verified 2026-04-16.",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "hooksToken": {
+        "type": "string",
+        "description": "Gateway hooks token for agent notification via /hooks/agent"
+      },
+      "rateLimitPerMinute": {
+        "type": "number",
+        "description": "Max submissions per IP per minute (default: 10)"
+      },
+      "maxBodyBytes": {
+        "type": "number",
+        "description": "Max request body size in bytes (default: 65536)"
+      },
+      "apiBaseUrl": {
+        "type": "string",
+        "description": "xTracAI API base URL for JWT validation on authenticated forms (e.g. https://api.xtrac.app/api/v1)"
+      },
+      "workspaceId": {
+        "type": "number",
+        "description": "This workspace's ID (included in API relay calls)"
+      }
+    },
+    "required": ["hooksToken"],
+    "additionalProperties": false
+  }
+}
